@@ -1,5 +1,109 @@
 # 김성완 202630106
 
+## 11월 26일
+
+## 재귀 함수(Recursion)의 기본 구조와 반복문을 이용한 계산 및 출력
+
+## 재귀 함수의 기본 구조 (callback)
+
+def callback(num):
+    # global count
+    num -= 1
+    if num == 0:
+        print("Count reached zero. Stopping execution.")
+        return
+    print("callback function executed. count", num)
+    callback(num)
+    print("callback function executed. count", num)
+
+callback(3)
+
+## 재귀 함수를 이용한 합계 계산
+
+def add_numbers(start, end):
+    if end <= start:
+        return 0
+    return end + add_numbers(start, end-1)
+
+print(add_numbers(1, 10))
+
+## 공식을 이용한 합계 계산
+
+def add_numbers(start, end):
+    foo = ((start + end) * end) / 2
+    print("foo:", foo)
+
+add_numbers(1, 100000)
+
+## 팩토리얼(Factorial) 계산
+
+def factorial(n):
+    if n <= 1:
+        print("n:", n)
+        return 1
+    print("n:", n)
+    foo = factorial(n - 1)
+    print("n:", n)
+    return n * foo
+
+print(factorial(5))
+
+## 재귀 함수를 이용한 카운트다운
+
+def countdown(n):
+    if n <= 0:
+        print("발사!!!")
+        return
+    print(n)
+    countdown(n - 1)
+
+## 반복문을 이용한 카운트다운
+
+def countdown(n):
+    for i in range(n, 0, -1):
+        print(i)
+    print("발사!!!")
+
+countdown(5)
+
+## 재귀 함수를 이용한 별 출력
+
+def print_stars(n):
+    if n <= 0:
+        return
+    print_stars(n - 1)
+    print("*" * n)
+
+print_stars(5)
+
+## 구구단 출력
+
+def multiplication_table():
+    for i in range(1, 10):
+        for j in range(1, 10):
+            print(f"{i} * {j} = {i * j:2}")
+        print()
+
+multiplication_table()
+
+## 재귀 함수를 이용한 거듭제곱 계산
+
+def power(base, exponent):
+    if exponent == 0:
+        return 1
+    return base * power(base, exponent - 1)
+
+print(power(2, 4))
+
+## 재귀 함수를 이용한 배열의 합계 계산
+
+def arr_sum(arr, n):
+    if n <= 0:
+        return 0
+    return arr[n - 1] + arr_sum(arr, n - 1)
+
+arr = [1, 2, 3, 4, 5]
+print(arr_sum(arr, 5))
 ## 11월 19일
 
 ## 그래프(Graph)의 기본 구조와 인접 행렬을 이용한 그래프 생성 및 출력
